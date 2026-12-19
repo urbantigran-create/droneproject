@@ -16,6 +16,7 @@
 .sk-model-card.is-selected{box-shadow:inset 3px 0 0 var(--sk-gold)}
 .sk-model-card:focus-visible{outline:2px solid var(--sk-ice);outline-offset:3px}
 .sk-model-copy>span{line-height:1.45}
+.sk-model-copy>span+span{color:var(--sk-faint);font-size:9px}
 .sk-model-copy small{color:var(--sk-ice);opacity:.8}
 .sk-model-check{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--sk-line);border-radius:50%;flex:none}
 .sk-model-card.is-selected .sk-model-check{border-color:rgba(233,198,139,.45);background:rgba(233,198,139,.1)}
