@@ -2521,10 +2521,10 @@ body.reduce-motion #a11yBtn{
   animation: none !important}
 
 /* ======== SKYFORGE 2.0 — design system (local, offline) ======== */
-@font-face{font-family:'SF Display';src:url('/assets/fonts/unbounded-cyr.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'SF Display';src:url('/assets/fonts/unbounded-lat.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:'SF Text';src:url('/assets/fonts/manrope-cyr.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'SF Text';src:url('/assets/fonts/manrope-lat.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'SF Display';src:url('./public/assets/fonts/unbounded-cyr.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'SF Display';src:url('./public/assets/fonts/unbounded-lat.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'SF Text';src:url('./public/assets/fonts/manrope-cyr.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'SF Text';src:url('./public/assets/fonts/manrope-lat.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
 
 :root{
   --ink:#e9f1fb; --ink-dim:#9fb1c7; --ink-faint:#6e8199;
@@ -2557,7 +2557,7 @@ h1,h2,h3,h4,.sec-title,.hero-title,.qs-title,.m-title,.w-name,.stat-label{font-f
 #menu .corner,#menu .hud-line{display:none}
 
 #sf-hero{position:absolute;inset:0 0 auto 0;height:min(74vh,680px);pointer-events:none;overflow:hidden;z-index:0}
-#sf-hero .photo{position:absolute;inset:0;background:url('/images/hero-flight.jpg') 72% 42%/cover no-repeat;transform:scale(1.03) translate3d(calc(var(--menu-px)*-8px),calc(var(--menu-py)*-6px),0);transition:transform .5s cubic-bezier(.2,.7,.2,1);opacity:.98}
+#sf-hero .photo{position:absolute;inset:0;background:url('./public/images/hero-flight.jpg') 72% 42%/cover no-repeat;transform:scale(1.03) translate3d(calc(var(--menu-px)*-8px),calc(var(--menu-py)*-6px),0);transition:transform .5s cubic-bezier(.2,.7,.2,1);opacity:.98}
 #sf-hero .fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,13,.96) 0%,rgba(4,7,13,.82) 34%,rgba(4,7,13,.25) 62%,rgba(4,7,13,.05) 100%),linear-gradient(0deg,#04070d 2%,rgba(4,7,13,.55) 22%,transparent 60%);}
 #sf-hero .grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 
@@ -2609,7 +2609,7 @@ h1,h2,h3,h4,.sec-title,.hero-title,.qs-title,.m-title,.w-name,.stat-label{font-f
 
 /* campaign strip */
 #sf-campaign{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line-strong);background:linear-gradient(100deg,rgba(8,14,24,.96) 42%,rgba(8,14,24,.35));min-height:190px;display:flex;align-items:stretch}
-#sf-campaign .bg{position:absolute;inset:0;background:url('/images/hero-flight.jpg') 78% 50%/cover;transform:scale(1.06) translate3d(calc(var(--menu-px)*-10px),calc(var(--menu-py)*-6px),0);transition:transform .6s}
+#sf-campaign .bg{position:absolute;inset:0;background:url('./public/images/hero-flight.jpg') 78% 50%/cover;transform:scale(1.06) translate3d(calc(var(--menu-px)*-10px),calc(var(--menu-py)*-6px),0);transition:transform .6s}
 #sf-campaign .veil{position:absolute;inset:0;background:linear-gradient(90deg,#08111c 34%,rgba(8,17,28,.85) 52%,rgba(8,17,28,.1))}
 #sf-campaign .body{position:relative;padding:24px clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:10px;justify-content:center;max-width:56%}
 #sf-campaign .kicker{color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
@@ -3095,8 +3095,8 @@ html,body{overflow-x:clip}
 
 </style>
 <script>window.SF_BUILD="2.0";window._sfFatal=function(m){var el=document.getElementById("sfFatal");if(!el){el=document.createElement("div");el.id="sfFatal";document.body.appendChild(el);}el.style.cssText="position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(4,8,14,.94);color:#e9f1fb;font:14px/1.6 system-ui,sans-serif;text-align:center;padding:24px";el.innerHTML='<div style="max-width:520px"><div style="font-size:24px;margin-bottom:10px;color:#e9c68b">Не удалось загрузить сцену</div><div style="color:#9fb1c7">'+m+'</div><div style="margin-top:14px;color:#6e8199">Обновите страницу (Ctrl+Shift+R)</div></div>';};</script>
-<link rel="stylesheet" href="/app/polish.css">
-<link rel="stylesheet" href="/app/community.css">
+<link rel="stylesheet" href="./public/app/polish.css">
+<link rel="stylesheet" href="./public/app/community.css">
 </head>
 <body>
 <div id="loading">ЗАГРУЗКА 3D-ДВИЖКА...</div>
@@ -4006,19 +4006,19 @@ html,body{overflow-x:clip}
 </div></div>
 
 
-<script src="/three.min.js"></script>
+<script src="./public/three.min.js"></script>
 <script>
   if(window.THREE){console.log("[SKYFORGE] Three.js r"+THREE.REVISION+" локально");}
   else{window._sfFatal('Не удалось загрузить локальную библиотеку Three.js.');throw new Error('Three.js is unavailable');}
 </script>
-<script src="/app/physics.js"></script>
-<script src="/app/engine.js"></script>
+<script src="./public/app/physics.js"></script>
+<script src="./public/app/engine.js"></script>
 
-<script src="/app/campaign.js"></script>
-<script src="/app/community.js"></script>
+<script src="./public/app/campaign.js"></script>
+<script src="./public/app/community.js"></script>
 <script>
   /* базовая иконка для кампании до загрузки патча */
 </script>
-<script src="/app/patch.js"></script>
-<script src="/app/polish.js"></script>
+<script src="./public/app/patch.js"></script>
+<script src="./public/app/polish.js"></script>
 </body></html>

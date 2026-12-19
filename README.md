@@ -38,11 +38,6 @@ npm run preview
 
 ## Публикация на GitHub Pages
 
-Для публикации без GitHub Actions соберите статический сайт и скопируйте результат в `docs/`:
+Для legacy Pages достаточно выбрать ветку и папку `/` (root) в настройках **Deploy from a branch**. Исходный `index.html` использует Relative URL к `public/`, поэтому сайт можно открыть напрямую без отдельной генерации.
 
-```bash
-npm run build
-cp -a dist/. docs/
-```
-
-В настройках Pages выберите источник **Deploy from a branch**, ветку с этим сайтом и папку `/docs`. Файлы `docs/` — production-артефакт, который коммитится специально для legacy Pages.
+Для production-сборки выполните `npm run build`. Vite-плагин в `vite.config.js` преобразует URL `./public/...` в URL `./...` в `dist/`, а файлы из `public/` копируются в корень сборки. Root `.nojekyll` отключает лишнюю Jekyll-обработку.
