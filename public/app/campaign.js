@@ -10,6 +10,11 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 
+  const campaignScript = document.currentScript || Array.from(document.scripts).find((script) => script.src.includes('/campaign.js'));
+  const apkDownloadUrl = campaignScript && campaignScript.src
+    ? new URL('../downloads/SKYFORGE-1.0.apk', campaignScript.src).href
+    : './downloads/SKYFORGE-1.0.apk';
+
   const paths = {
     logo: '<path d="M8 8h8M8 16h8M8 8v8M16 8v8"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><rect x="9" y="9" width="6" height="6" rx="2"/>',
     play: '<path d="m9 6 9 6-9 6z"/>',
@@ -53,7 +58,8 @@
     rescue: '<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11zM12 8v6M9 11h6"/>',
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     sliders: '<path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>'
   };
 
   function icon(name, className = '') {
@@ -162,6 +168,7 @@
               <div class="sk-hero-actions">
                 <button class="sk-button sk-button-primary" data-action="start-course">${icon('play')} Начать обучение</button>
                 <button class="sk-button sk-button-ghost" data-page="worlds">Выбрать полёт ${icon('arrow')}</button>
+                <a class="sk-button sk-button-ghost sk-apk-download" href="${apkDownloadUrl}" download="SKYFORGE-1.0.apk" target="_blank" rel="noopener">${icon('download')} Скачать APK</a>
               </div>
               <div class="sk-hero-meta"><span>${icon('check')} Без установки</span><span>${icon('check')} Прогресс на устройстве</span></div>
             </div>
