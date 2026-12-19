@@ -11,9 +11,14 @@
   }[c]));
 
   const campaignScript = document.currentScript || Array.from(document.scripts).find((script) => script.src.includes('/campaign.js'));
-  const apkDownloadUrl = campaignScript && campaignScript.src
-    ? new URL('../downloads/SKYFORGE-1.0.apk', campaignScript.src).href
-    : './downloads/SKYFORGE-1.0.apk';
+  const isLocalDesktop = campaignScript && campaignScript.src && campaignScript.src.startsWith('file:');
+  const downloadBaseUrl = isLocalDesktop
+    ? 'https://urbantigran-create.github.io/droneproject/public/downloads/'
+    : campaignScript && campaignScript.src
+      ? new URL('../downloads/', campaignScript.src).href
+      : './downloads/';
+  const apkDownloadUrl = `${downloadBaseUrl}SKYFORGE-1.0.apk`;
+  const windowsDownloadUrl = 'https://github.com/urbantigran-create/droneproject/releases/download/SKYFORGE-1.0-win/SKYFORGE-1.0-win.exe';
 
   const paths = {
     logo: '<path d="M8 8h8M8 16h8M8 8v8M16 8v8"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><rect x="9" y="9" width="6" height="6" rx="2"/>',
@@ -59,7 +64,8 @@
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     sliders: '<path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-    download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>'
+    download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>',
+    windows: '<path d="M3 5.5 10.5 4v7H3zM11.5 3.8 21 2.5v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21v8.5l-9.5-1.3z"/>'
   };
 
   function icon(name, className = '') {
@@ -168,8 +174,10 @@
               <div class="sk-hero-actions">
                 <button class="sk-button sk-button-primary" data-action="start-course">${icon('play')} Начать обучение</button>
                 <button class="sk-button sk-button-ghost" data-page="worlds">Выбрать полёт ${icon('arrow')}</button>
-                <a class="sk-button sk-button-ghost sk-apk-download" href="${apkDownloadUrl}" download="SKYFORGE-1.0.apk" target="_blank" rel="noopener">${icon('download')} Скачать APK</a>
+                <a class="sk-button sk-button-ghost sk-platform-download sk-windows-download" href="${windowsDownloadUrl}" download="SKYFORGE-1.0-win.exe" target="_blank" rel="noopener">${icon('windows')}<span class="sk-download-label"><b>Windows</b><small>EXE · компьютер</small></span></a>
+                <a class="sk-button sk-button-ghost sk-platform-download sk-apk-download" href="${apkDownloadUrl}" download="SKYFORGE-1.0.apk" target="_blank" rel="noopener">${icon('download')}<span class="sk-download-label"><b>Android</b><small>APK · телефон</small></span></a>
               </div>
+              <div class="sk-download-note">${icon('check')} Windows: portable EXE для Windows 10/11 · Android: установочный APK</div>
               <div class="sk-hero-meta"><span>${icon('check')} Без установки</span><span>${icon('check')} Прогресс на устройстве</span></div>
             </div>
             <div class="sk-hero-telemetry" aria-hidden="true"><span class="sk-live-dot"></span><div><small>СИМУЛЯЦИЯ</small><strong>3D ENGINE · ONLINE</strong></div><i>60 FPS</i></div>
@@ -351,8 +359,8 @@
       const model = DRONE_MODELS[key];
       const selected = key === currentDroneModel;
       const info = MODEL_ICONS[key] || { icon: '🛸', short: model.name };
-      return `<button class="sk-model-card ${selected ? 'is-selected' : ''}" data-model="${key}">
-        <span class="sk-model-icon">${esc(info.icon)}</span><span class="sk-model-copy"><small>${esc(info.short)}</small><strong>${esc(model.name.replace(/^[^\s]+\s/, ''))}</strong><span>${model.mass.toFixed(2)} кг · ${model.kv} KV · ${model.batteryCells}S</span></span><span class="sk-model-check">${selected ? icon('check') : icon('chevron')}</span>
+      return `<button class="sk-model-card ${selected ? 'is-selected' : ''}" data-model="${key}" aria-pressed="${selected}" aria-label="${esc(model.name)} — ${esc(model.desc)}">
+        <span class="sk-model-icon">${esc(info.icon)}</span><span class="sk-model-copy"><small>${esc(info.short)}</small><strong>${esc(model.name.replace(/^[^\s]+\s/, ''))}</strong><span>${esc(model.desc)} · ${model.propDiameter}″ винты</span><span>${model.mass.toFixed(2)} кг · ${model.kv} KV · ${model.batteryCells}S · ${model.batteryCapacity} мА·ч</span></span><span class="sk-model-check">${selected ? icon('check') : icon('chevron')}</span>
       </button>`;
     }).join('');
   }
