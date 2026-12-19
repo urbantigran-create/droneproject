@@ -10,4 +10,4 @@ npx electron-builder --config electron-builder.yml --win portable --x64
 ```
 
 The resulting `release/SKYFORGE-1.0-win.exe` is an x64 portable Windows application.
-The CI workflow builds it on `windows-latest` and can publish it to `public/downloads/`.
+The CI workflow builds it on `windows-latest` and publishes it as the `SKYFORGE-1.0-win` GitHub Release asset, avoiding Git's per-file size limit.

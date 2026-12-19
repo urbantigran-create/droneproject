@@ -43,6 +43,7 @@ jobs:
           Write-Output "WINDOWS_EXE=$($exe.Name)"
           Write-Output "WINDOWS_EXE_BYTES=$($bytes.Length)"
           Write-Output "WINDOWS_EXE_SHA256=$hash"
+          "SKYFORGE_WINDOWS_SHA256=$hash" | Out-File -FilePath $env:GITHUB_ENV -Append
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
@@ -50,21 +51,35 @@ jobs:
           path: release/*.exe
           if-no-files-found: error
           retention-days: 14
-      - name: Publish Windows executable to website
+      - name: Publish Windows executable as a release asset
         if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -e
           exe=$(find release -maxdepth 1 -type f -name '*.exe' | head -n 1)
           test -n "$exe"
-          mkdir -p public/downloads
-          cp "$exe" public/downloads/SKYFORGE-1.0-win.exe
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/downloads/SKYFORGE-1.0-win.exe
-          if git diff --cached --quiet; then
-            echo "Windows executable is already up to date"
-            exit 0
+          asset="release/SKYFORGE-1.0-win.exe"
+          if [ "$exe" != "$asset" ]; then cp "$exe" "$asset"; fi
+          tag="SKYFORGE-1.0-win"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "$asset" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "$asset" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_REF_NAME" --title "SKYFORGE 1.0 for Windows" --notes "Portable Windows x64 build of SKYFORGE 2.0. Run the EXE to open the offline flight simulator."
           fi
-          git commit -m "Add SKYFORGE Windows executable"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "SKYFORGE_WINDOWS_URL=https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/SKYFORGE-1.0-win.exe" >> "$GITHUB_ENV"
+      - name: Verify published Windows download
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          $expected = [Environment]::GetEnvironmentVariable('SKYFORGE_WINDOWS_SHA256')
+          $url = [Environment]::GetEnvironmentVariable('SKYFORGE_WINDOWS_URL')
+          if (-not $expected -or -not $url) { throw 'Missing release verification settings' }
+          $hosted = Join-Path $env:RUNNER_TEMP 'hosted-skyforge.exe'
+          curl.exe --fail --location --silent --show-error "$url" --output $hosted
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the published Windows executable' }
+          $actual = (Get-FileHash $hosted -Algorithm SHA256).Hash
+          if ($actual -ne $expected) { throw "Hosted SHA256 mismatch: $actual != $expected" }
+          $bytes = [System.IO.File]::ReadAllBytes($hosted)
+          if ($bytes.Length -lt 1024 -or $bytes[0] -ne 77 -or $bytes[1] -ne 90) { throw 'Invalid hosted PE executable' }
+          Write-Output "HOSTED_WINDOWS_SHA256=$actual"
+          Write-Output "HOSTED_WINDOWS_BYTES=$($bytes.Length)"

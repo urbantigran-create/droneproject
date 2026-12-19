@@ -52,4 +52,4 @@ npm run build
 npx electron-builder --config electron-builder.yml --win portable --x64
 ```
 
-Готовый файл: `release/SKYFORGE-1.0-win.exe`. Workflow `.github/workflows/windows-desktop.yml` собирает его на `windows-latest`, проверяет PE-заголовок и SHA-256, загружает artifact и при ручном запуске публикует файл в `public/downloads/`.
+Готовый файл: `release/SKYFORGE-1.0-win.exe`. Workflow `.github/workflows/windows-desktop.yml` собирает его на `windows-latest`, проверяет PE-заголовок и SHA-256, загружает artifact и при ручном запуске публикует файл как asset GitHub Release `SKYFORGE-1.0-win`. Публичная ссылка: `https://github.com/urbantigran-create/droneproject/releases/download/SKYFORGE-1.0-win/SKYFORGE-1.0-win.exe`.
