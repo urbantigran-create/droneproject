@@ -1,0 +1,24 @@
+appId: com.urbantigran.skyforge
+productName: SKYFORGE
+copyright: SKYFORGE Flight Academy
+directories:
+  output: release
+  buildResources: desktop/build
+files:
+  - dist/**/*
+  - desktop/**/*
+  - package.json
+asar: true
+npmRebuild: false
+win:
+  icon: desktop/build/icon.ico
+  target:
+    - target: portable
+      arch:
+        - x64
+  artifactName: SKYFORGE-1.0-win.${ext}
+  signAndEditExecutable: false
+  verifyUpdateCodeSignature: false
+  requestExecutionLevel: user
+portable:
+  artifactName: SKYFORGE-1.0-win.${ext}

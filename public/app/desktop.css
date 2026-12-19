@@ -1,0 +1,32 @@
+/* SKYFORGE platform downloads and fleet presentation */
+.sk-hero-actions{max-width:760px}
+.sk-platform-download{min-width:164px;justify-content:flex-start;text-align:left;border-color:rgba(143,220,255,.28);background:linear-gradient(135deg,rgba(15,35,52,.88),rgba(8,18,30,.58))}
+.sk-platform-download:hover{border-color:rgba(143,220,255,.62);background:linear-gradient(135deg,rgba(25,55,75,.94),rgba(10,25,40,.78));box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.sk-platform-download .sk-download-label{display:flex;flex-direction:column;gap:3px;line-height:1.1}
+.sk-platform-download b{font-size:12px;font-weight:750;letter-spacing:.01em}
+.sk-platform-download small{color:var(--sk-muted);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.sk-windows-download{border-color:rgba(143,220,255,.38)}
+.sk-windows-download .sk-icon{color:var(--sk-ice)}
+.sk-apk-download{border-color:rgba(233,198,139,.35)}
+.sk-apk-download .sk-icon{color:var(--sk-gold)}
+.sk-download-note{display:flex;align-items:center;gap:7px;margin-top:14px;color:var(--sk-faint);font-size:10px;line-height:1.5}
+.sk-download-note .sk-icon{width:14px;height:14px;color:var(--sk-teal)}
+.sk-model-card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.sk-model-card:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.14)}
+.sk-model-card.is-selected{box-shadow:inset 3px 0 0 var(--sk-gold)}
+.sk-model-card:focus-visible{outline:2px solid var(--sk-ice);outline-offset:3px}
+.sk-model-copy>span{line-height:1.45}
+.sk-model-copy small{color:var(--sk-ice);opacity:.8}
+.sk-model-check{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--sk-line);border-radius:50%;flex:none}
+.sk-model-card.is-selected .sk-model-check{border-color:rgba(233,198,139,.45);background:rgba(233,198,139,.1)}
+.sk-footer small{color:var(--sk-faint);letter-spacing:.08em}
+@media(max-width:600px){
+  .sk-hero-actions{max-width:none}
+  .sk-platform-download{width:100%;min-width:0}
+  .sk-download-note{align-items:flex-start}
+  .sk-model-card{min-height:92px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sk-platform-download,.sk-model-card{transition:none}
+  .sk-platform-download:hover,.sk-model-card:hover{transform:none}
+}
