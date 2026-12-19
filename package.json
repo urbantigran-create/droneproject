@@ -1,6 +1,8 @@
 {
   "name": "skyforge-2.0",
   "version": "1.0.0",
+  "description": "SKYFORGE 2.0 — 3D flight academy and UAV simulator",
+  "author": "SKYFORGE Flight Academy",
   "private": true,
   "type": "module",
   "main": "desktop/main.cjs",

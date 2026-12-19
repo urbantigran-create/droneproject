@@ -19,6 +19,5 @@ win:
   artifactName: SKYFORGE-1.0-win.${ext}
   signAndEditExecutable: false
   verifyUpdateCodeSignature: false
-  requestExecutionLevel: user
 portable:
   artifactName: SKYFORGE-1.0-win.${ext}
