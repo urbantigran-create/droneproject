@@ -41,3 +41,15 @@ npm run preview
 Для legacy Pages достаточно выбрать ветку и папку `/` (root) в настройках **Deploy from a branch**. Исходный `index.html` использует Relative URL к `public/`, поэтому сайт можно открыть напрямую без отдельной генерации.
 
 Для production-сборки выполните `npm run build`. Vite-плагин в `vite.config.js` преобразует URL `./public/...` в URL `./...` в `dist/`, а файлы из `public/` копируются в корень сборки. Root `.nojekyll` отключает лишнюю Jekyll-обработку.
+
+## Windows desktop
+
+`desktop/` содержит portable Electron-оболочку для Windows x64. Она открывает локальную production-сборку без веб-сервера и внешнего CDN; ссылки на APK и Windows-версию открываются в системном браузере.
+
+```bash
+npm ci
+npm run build
+npx electron-builder --config electron-builder.yml --win portable --x64
+```
+
+Готовый файл: `release/SKYFORGE-1.0-win.exe`. Workflow `.github/workflows/windows-desktop.yml` собирает его на `windows-latest`, проверяет PE-заголовок и SHA-256, загружает artifact и при ручном запуске публикует файл как asset GitHub Release `SKYFORGE-1.0-win`. Публичная ссылка: `https://github.com/urbantigran-create/droneproject/releases/download/SKYFORGE-1.0-win/SKYFORGE-1.0-win.exe`.

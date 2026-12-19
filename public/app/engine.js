@@ -1025,6 +1025,9 @@ interceptor:{name:'⚡ Interceptor',desc:'Стрела',mass:0.55,maxThrust:65,m
 };
 let currentDroneModel='freestyle';
 const MODEL_ICONS={racing:{icon:'🏁',short:'Гоночный'},freestyle:{icon:'🤸',short:'Фристайл'},cinematic:{icon:'🎥',short:'Кино'},heavy:{icon:'🏗',short:'Тяжёлый'},longrange:{icon:'📡',short:'Дальний'},tiny:{icon:'🐭',short:'Крошка'},hexa:{icon:'⬡',short:'Гексакоптер'},tri:{icon:'🔺',short:'Трикоптер'},interceptor:{icon:'⚡',short:'Перехватчик'},cargo:{icon:'📦',short:'Грузовой'}};
+Object.keys(MODEL_ICONS).forEach((key)=>{
+  if(DRONE_MODELS[key])DRONE_MODELS[key].short=MODEL_ICONS[key].short;
+});
 const THEORY_SECTIONS={
   kinematics:{name:'🏃 Кинематика',facts:['<b>Равномерное:</b> x = x₀ + v·t.','<b>Равноускоренное:</b> v = v₀ + a·t; x = x₀ + v₀t + at²/2.','<b>Без времени:</b> v² = v₀² + 2a·Δx.','v_ср = путь / время.','a = Δv / Δt. Единица — м/с².','Свободное падение: v = gt; h = gt²/2.','ω = 2π/T = 2πf.','v = ω·r.','a_цс = v²/r = ω²r.','a = √(a_t² + a_n²).','Баллистика: L = v₀²·sin(2α)/g.']},
   dynamics:{name:'⚙ Динамика',facts:['<b>I закон:</b> при F=0 тело покоится или движется равномерно.','<b>II закон:</b> F = m·a.','<b>III закон:</b> F₁₂ = −F₂₁.','Масса — мера инертности.','p = m·v.','F·Δt = Δp.','Закон сохранения импульса.','F = mg.','Невесомость — свободное падение.','F = −kx (Гук).','F = μN.','Дрон: T = mg (висение).']},
@@ -7693,6 +7696,11 @@ function createDrone(ghost){
     color:0x121214,metalness:0.05,roughness:0.95,
     transparent:isGhost,opacity:op});
   const bw=m.bodyW,bh=m.bodyH,bd=m.bodyD;
+  // Keep the visual propeller diameter proportional to the aircraft's
+  // specifications. The physics model uses the same inch-to-metre conversion.
+  const propRadius=Math.max(0.075,Math.min(0.42,(m.propDiameter||5)*0.038));
+  group.userData.modelKey=currentDroneModel;
+  group.userData.propRadius=propRadius;
 
   
   if(m.shape==='wedge'){
@@ -7747,8 +7755,8 @@ function createDrone(ghost){
     
     const nose=new THREE.Mesh(new THREE.ConeGeometry(bw*0.35,0.35,10),matAccent);
     nose.rotation.x=-PI/2;nose.position.z=-bd/2-0.15;group.add(nose);
-    tail.rotation.x=PI/2;tail.position.z=bd*0.28;group.add(tail);
-    tail.rotation.x=PI/2;tail.position.z=bd*0.28;group.add(tail);
+    const tail=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.20,0.16),matAccent);
+    tail.rotation.x=PI/2;tail.position.set(0,bh*0.62,bd*0.28);group.add(tail);
     
     for(let a=0;a<4;a++){
       const ang=a*PI/2+PI/4;
@@ -7928,17 +7936,18 @@ function createDrone(ghost){
     propGroup.position.set(px,0.075,pz);
     if(m.ducted){
     
-      const ductOuter=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.035,20,1,true),matTpu);
+      const ductRadius=Math.max(0.10,propRadius*1.18);
+      const ductOuter=new THREE.Mesh(new THREE.CylinderGeometry(ductRadius,ductRadius,0.035,20,1,true),matTpu);
       ductOuter.position.y=-0.005;propGroup.add(ductOuter);
-      const ductRim=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.010,6,20),matDark);
+      const ductRim=new THREE.Mesh(new THREE.TorusGeometry(ductRadius,0.010,6,20),matDark);
       ductRim.position.y=0.015;ductRim.rotation.x=PI/2;propGroup.add(ductRim);
     }else{
     
-      const disc=new THREE.Mesh(new THREE.CircleGeometry(0.19,20),new THREE.MeshBasicMaterial({
+      const disc=new THREE.Mesh(new THREE.CircleGeometry(propRadius,24),new THREE.MeshBasicMaterial({
         color:i%2===0?0x66d8ff:0xffcc66,transparent:true,opacity:isGhost?0.10:0.14,
         side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
       disc.rotation.x=-PI/2;propGroup.add(disc);
-      const disc2=new THREE.Mesh(new THREE.CircleGeometry(0.14,18),new THREE.MeshBasicMaterial({
+      const disc2=new THREE.Mesh(new THREE.CircleGeometry(propRadius*0.74,20),new THREE.MeshBasicMaterial({
         color:i%2===0?0x00aaff:0xffaa00,transparent:true,opacity:isGhost?0.14:0.20,
         side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
       disc2.rotation.x=-PI/2;propGroup.add(disc2);
@@ -7948,7 +7957,7 @@ function createDrone(ghost){
       color:i%2===0?0x00aaff:0xffaa00,
       transparent:true,opacity:isGhost?0.35:0.92,
       metalness:0.55,roughness:0.38});
-    const bladeLen=m.ducted?0.11:0.20;
+    const bladeLen=m.ducted?propRadius*0.82:propRadius;
     for(let b=0;b<3;b++){
       const ang=b*PI*2/3;
       const blade=new THREE.Mesh(new THREE.BoxGeometry(bladeLen,0.004,0.024),bladeMat);
@@ -8693,16 +8702,24 @@ function updateForceArrows(){
     else windArrow.visible=false;
   }else if(windArrow)windArrow.visible=false;
 }
+function visualMotorRPM(index){
+  const values=physics&&physics.motorRPMs?physics.motorRPMs:[];
+  if(Number.isFinite(values[index]))return Math.max(0,values[index]);
+  const active=values.filter((value)=>Number.isFinite(value));
+  if(!active.length)return 0;
+  return active.reduce((sum,value)=>sum+value,0)/active.length;
+}
 function updateMotorIndicators(){
-  if(!motorGlows||!motorGlows.length)return;
-  const mx=params.maxThrust/4;
+  if(!motorGlows||!motorGlows.length||!physics)return;
+  const mx=params.maxThrust/Math.max(1,motorGlows.length);
+  const fallbackThrust=physics.thrust/Math.max(1,motorGlows.length);
   const pulse=0.85+Math.sin(frameCounter*0.08)*0.15;
-  for(let i=0;i<motorGlows.length&&i<4;i++){
-    const t=physics.motorThrusts[i]/mx,g=motorGlows[i];
+  for(let i=0;i<motorGlows.length;i++){
+    const t=Math.max(0,(physics.motorThrusts[i]??fallbackThrust)/mx),g=motorGlows[i];
     if(motorFailureIndex===i){g.visible=true;g.scale.y=0.15;g.material.color.setHex(0xff0000);g.material.opacity=0.9*pulse;continue;}
     if(t>0.05){
       g.visible=true;g.scale.y=t*0.55;g.position.y=0.15+(t*0.55)/2;
-      const temp=MOTOR_THERMAL.temp[i];
+      const temp=MOTOR_THERMAL.temp[i]??25;
       const tempNorm=Math.max(0,Math.min(1,(temp-40)/80));
       g.material.color.setHSL(0.33-tempNorm*0.33,1,0.55);
       g.material.opacity=(0.55+t*0.45)*pulse;
@@ -8713,7 +8730,7 @@ function updatePropellers(dt){
   if(!physics||!params||!propellers||!propellers.length)return;
   const maxRpm=Math.max(1,params.maxRPM);
   propellers.forEach((prop,i)=>{
-    const rpm=Math.max(0,physics.motorRPMs[i]||0);
+    const rpm=visualMotorRPM(i);
     const direction=i%2===0?1:-1;
     prop.rotation.y=(prop.rotation.y+direction*rpm*2*PI/60*dt)%(2*PI);
     const blur=Math.min(1,rpm/maxRpm);
@@ -8724,7 +8741,7 @@ function updatePropellers(dt){
     });
   });
   motorBells.forEach((bell,i)=>{
-    const rpm=Math.max(0,physics.motorRPMs[i]||0);
+    const rpm=visualMotorRPM(i);
     bell.rotation.y=(bell.rotation.y+(i%2===0?1:-1)*rpm*2*PI/60*dt)%(2*PI);
   });
 }
@@ -9546,7 +9563,7 @@ function animate(now){
     propWashGroup.quaternion.copy(physics.quat);
     const tr=physics.thrust/Math.max(0.01,params.mass*params.gravity);
     propWashGroup.children.forEach(c=>{
-      const rpm=physics.motorRPMs[c.userData._idx]/Math.max(1,params.maxRPM);
+      const rpm=visualMotorRPM(c.userData._idx)/Math.max(1,params.maxRPM);
       c.material.opacity=Math.min(0.22,rpm*0.30);
       c.scale.y=0.5+rpm*1.0;
     });
