@@ -31,7 +31,7 @@ jobs:
       - name: Build website
         run: npm run build
       - name: Build portable Windows executable
-        run: npx electron-builder --config electron-builder.yml --win portable --x64
+        run: npx electron-builder --config electron-builder.yml --win portable --x64 --publish never
       - name: Verify Windows executable
         shell: pwsh
         run: |
@@ -54,6 +54,8 @@ jobs:
       - name: Publish Windows executable as a release asset
         if: github.event_name == 'workflow_dispatch'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           exe=$(find release -maxdepth 1 -type f -name '*.exe' | head -n 1)
