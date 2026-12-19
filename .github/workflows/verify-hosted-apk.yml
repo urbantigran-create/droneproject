@@ -1,0 +1,21 @@
+name: Verify hosted SKYFORGE APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download and compare hosted APK
+        run: |
+          url="https://urbantigran-create.github.io/droneproject/public/downloads/SKYFORGE-1.0.apk"
+          curl --fail --location --silent --show-error "$url" --output /tmp/hosted-skyforge.apk
+          cmp public/downloads/SKYFORGE-1.0.apk /tmp/hosted-skyforge.apk
+          unzip -t /tmp/hosted-skyforge.apk
+          sha256sum /tmp/hosted-skyforge.apk
