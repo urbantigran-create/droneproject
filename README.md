@@ -38,4 +38,11 @@ npm run preview
 
 ## Публикация на GitHub Pages
 
-Workflow `.github/workflows/pages.yml` собирает `dist/` и публикует его через GitHub Actions. Для ручного запуска можно выбрать workflow **Deploy SKYFORGE to GitHub Pages** и нужную ветку в Actions. Настройка Pages должна использовать источник **GitHub Actions**.
+Для публикации без GitHub Actions соберите статический сайт и скопируйте результат в `docs/`:
+
+```bash
+npm run build
+cp -a dist/. docs/
+```
+
+В настройках Pages выберите источник **Deploy from a branch**, ветку с этим сайтом и папку `/docs`. Файлы `docs/` — production-артефакт, который коммитится специально для legacy Pages.
