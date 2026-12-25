@@ -1,0 +1,42 @@
+name: Build SKYFORGE presentation PDF
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install presentation renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-impress poppler-utils fonts-liberation
+          fc-match Arial
+      - name: Convert PPTX to PDF
+        run: |
+          set -e
+          mkdir -p /tmp/skyforge-pdf
+          soffice --headless --convert-to pdf --outdir /tmp/skyforge-pdf documents/SKYFORGE_Bolshie_Vyzovy_2025-2026.pptx
+          pdf="/tmp/skyforge-pdf/SKYFORGE_Bolshie_Vyzovy_2025-2026.pdf"
+          test -s "$pdf"
+          cp "$pdf" documents/SKYFORGE_Bolshie_Vyzovy_2025-2026.pdf
+          pdfinfo documents/SKYFORGE_Bolshie_Vyzovy_2025-2026.pdf | grep -E '^(Pages|Page size|File size):'
+          test "$(pdfinfo documents/SKYFORGE_Bolshie_Vyzovy_2025-2026.pdf | awk '/^Pages:/ {print $2}')" -le 15
+          test "$(stat -c %s documents/SKYFORGE_Bolshie_Vyzovy_2025-2026.pdf)" -le 7340032
+      - name: Commit PDF to the current branch
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add documents/SKYFORGE_Bolshie_Vyzovy_2025-2026.pdf
+          if git diff --cached --quiet; then
+            echo "PDF is already up to date"
+            exit 0
+          fi
+          git commit -m "Update SKYFORGE competition presentation PDF"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
