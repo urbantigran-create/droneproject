@@ -1,37 +1,37 @@
 [
   {
     "variant": "techno",
-    "name": "Техно · неон",
+    "name": "Изометрический атлас",
     "file": "documents/SKYFORGE_variants/SKYFORGE_01_techno.pptx",
-    "bytes": 354289,
-    "sha256": "0349857c6c78f1bf1381c89732886f02fe63f6ae4b6390943f9e4dd5ef4921c2"
+    "bytes": 149297,
+    "sha256": "b407d8a6f52d36875d8603e265a14d09bdff9742a0620188feed7d1d57b2a2a9"
   },
   {
     "variant": "editorial",
-    "name": "Светлая · editorial",
+    "name": "Журнал · editorial",
     "file": "documents/SKYFORGE_variants/SKYFORGE_02_editorial.pptx",
-    "bytes": 107322,
-    "sha256": "449fb0515a707f845228b9ee194507e42941db0a60d8317ccaf5c87615a6b4be"
+    "bytes": 105124,
+    "sha256": "663c94465896bebca9689e5c5ce742aec619f131d42ce4a5dfc28cc37706d89c"
   },
   {
     "variant": "cockpit",
-    "name": "Кокпит · HUD",
+    "name": "HUD · радар",
     "file": "documents/SKYFORGE_variants/SKYFORGE_03_cockpit.pptx",
-    "bytes": 114098,
-    "sha256": "70f1dd2d6f0ffe7c6ea71cc5a78369603dcaf4195866b3834b58bd3ab3094946"
+    "bytes": 120539,
+    "sha256": "f78fa08895792be7c2003bedd35071547e41bd1efe5c0bb4a81337b494872435"
   },
   {
     "variant": "academic",
-    "name": "Академическая · research",
+    "name": "Научная статья",
     "file": "documents/SKYFORGE_variants/SKYFORGE_04_academic.pptx",
-    "bytes": 105418,
-    "sha256": "5285ac017527c130488033b5c1c1cf094d88d235ce9f8eb78e70228297beb450"
+    "bytes": 95704,
+    "sha256": "bc42292da449127dc39d59a27848972ae50824ccc19ad723de926a294d6209c9"
   },
   {
     "variant": "mission",
-    "name": "Миссия · геймификация",
+    "name": "Комикс · миссия",
     "file": "documents/SKYFORGE_variants/SKYFORGE_05_mission.pptx",
-    "bytes": 114686,
-    "sha256": "af649dca1897a3d4ba841c7821486bec388eb77da4477818eadced7e44d1a61e"
+    "bytes": 120703,
+    "sha256": "f734efa7382f6815fe4b0a54e5c6ad51062a3c3237a3aaad1d1634d643b2379c"
   }
 ]
