@@ -2,36 +2,36 @@
   {
     "variant": "techno",
     "name": "Техно · неон",
-    "file": "documents/SKYFORGE_variants/SKYFORGE_01_tehno.pptx",
-    "bytes": 610580,
-    "sha256": "949e20c87b46f48601c3a54afcdf7ad6eff5846d8cfa63a237723b309f1f5a12"
+    "file": "documents/SKYFORGE_variants/SKYFORGE_01_techno.pptx",
+    "bytes": 354289,
+    "sha256": "0349857c6c78f1bf1381c89732886f02fe63f6ae4b6390943f9e4dd5ef4921c2"
   },
   {
-    "variant": "light",
-    "name": "Светлая · минимализм",
-    "file": "documents/SKYFORGE_variants/SKYFORGE_02_svetlaya.pptx",
-    "bytes": 643658,
-    "sha256": "6d6c7fb40089dfd3e3ad64cd2a49aa04c48ac505664ef7337b2261bbad5bc7b4"
+    "variant": "editorial",
+    "name": "Светлая · editorial",
+    "file": "documents/SKYFORGE_variants/SKYFORGE_02_editorial.pptx",
+    "bytes": 107322,
+    "sha256": "449fb0515a707f845228b9ee194507e42941db0a60d8317ccaf5c87615a6b4be"
   },
   {
     "variant": "cockpit",
     "name": "Кокпит · HUD",
-    "file": "documents/SKYFORGE_variants/SKYFORGE_03_kokpit.pptx",
-    "bytes": 644266,
-    "sha256": "20a79735a1cf591936187d5ef813ffd560a18dcf9c759d876d678630fc279f4a"
+    "file": "documents/SKYFORGE_variants/SKYFORGE_03_cockpit.pptx",
+    "bytes": 114098,
+    "sha256": "70f1dd2d6f0ffe7c6ea71cc5a78369603dcaf4195866b3834b58bd3ab3094946"
   },
   {
     "variant": "academic",
-    "name": "Академическая · editorial",
-    "file": "documents/SKYFORGE_variants/SKYFORGE_04_akademicheskaya.pptx",
-    "bytes": 642712,
-    "sha256": "94053ae3bc39949565e0fcb04f040650583bb09e25d5cf8d09687be104f9b6ea"
+    "name": "Академическая · research",
+    "file": "documents/SKYFORGE_variants/SKYFORGE_04_academic.pptx",
+    "bytes": 105418,
+    "sha256": "5285ac017527c130488033b5c1c1cf094d88d235ce9f8eb78e70228297beb450"
   },
   {
     "variant": "mission",
     "name": "Миссия · геймификация",
-    "file": "documents/SKYFORGE_variants/SKYFORGE_05_missiya.pptx",
-    "bytes": 645250,
-    "sha256": "5076260837fe876a26896ee7834f55bf189c13e3b79498d17882e3d9e7b3961e"
+    "file": "documents/SKYFORGE_variants/SKYFORGE_05_mission.pptx",
+    "bytes": 114686,
+    "sha256": "af649dca1897a3d4ba841c7821486bec388eb77da4477818eadced7e44d1a61e"
   }
 ]
