@@ -1,0 +1,37 @@
+[
+  {
+    "variant": "techno",
+    "name": "Техно · неон",
+    "file": "documents/SKYFORGE_variants/SKYFORGE_01_tehno.pptx",
+    "bytes": 610580,
+    "sha256": "949e20c87b46f48601c3a54afcdf7ad6eff5846d8cfa63a237723b309f1f5a12"
+  },
+  {
+    "variant": "light",
+    "name": "Светлая · минимализм",
+    "file": "documents/SKYFORGE_variants/SKYFORGE_02_svetlaya.pptx",
+    "bytes": 643658,
+    "sha256": "6d6c7fb40089dfd3e3ad64cd2a49aa04c48ac505664ef7337b2261bbad5bc7b4"
+  },
+  {
+    "variant": "cockpit",
+    "name": "Кокпит · HUD",
+    "file": "documents/SKYFORGE_variants/SKYFORGE_03_kokpit.pptx",
+    "bytes": 644266,
+    "sha256": "20a79735a1cf591936187d5ef813ffd560a18dcf9c759d876d678630fc279f4a"
+  },
+  {
+    "variant": "academic",
+    "name": "Академическая · editorial",
+    "file": "documents/SKYFORGE_variants/SKYFORGE_04_akademicheskaya.pptx",
+    "bytes": 642712,
+    "sha256": "94053ae3bc39949565e0fcb04f040650583bb09e25d5cf8d09687be104f9b6ea"
+  },
+  {
+    "variant": "mission",
+    "name": "Миссия · геймификация",
+    "file": "documents/SKYFORGE_variants/SKYFORGE_05_missiya.pptx",
+    "bytes": 645250,
+    "sha256": "5076260837fe876a26896ee7834f55bf189c13e3b79498d17882e3d9e7b3961e"
+  }
+]
